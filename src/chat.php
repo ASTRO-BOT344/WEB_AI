@@ -5,7 +5,7 @@
     header('Content-Type: application/json');
 
     //Configurar API
-    $apiKey = 'sk-3c35d9679d6d45569656caf0e8380dd0';
+    $apiKey = 'sk-b43286ed8ca0401e9a81210ecd05b3a5';
 
     $client = OpenAI::factory()
     ->withApiKey($apiKey)
