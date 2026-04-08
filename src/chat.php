@@ -4,9 +4,17 @@
     //configurar o cabeçalho para responder JSON
     header('Content-Type: application/json');
 
+    $ DOTENV= Dtoenv/Dotenv::createImutable(__DIR__. '/../');
     //Configurar API
-    $apiKey = 'sk-b43286ed8ca0401e9a81210ecd05b3a5';
+   
 
+        try{
+            $dotenv->load();
+        }catch(Exception $e) {
+            die(json_encode(['error' => 'Arquivo .env não encontrado']))
+        }
+    $apiKey = $_ENV['DEEPSEEK_API_KEY']; 
+    
     $client = OpenAI::factory()
     ->withApiKey($apiKey)
     ->withBaseUri('https://api.deepseek.com/v1')
